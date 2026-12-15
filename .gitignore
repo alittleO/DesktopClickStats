@@ -1,0 +1,29 @@
+# 编译输出与发布包
+/bin/
+/obj/
+/artifacts/
+/dist/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.log
+*.tmp
+*.bak
+
+# 本机记录、临时截图和编辑器设置
+history*.json*
+counts.db*
+*.sqlite*
+*.o
+/src/preview.png
+/.vs/
+/.vscode/
+/.idea/
+*.user
+*.suo
+*.local
+.env*
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
