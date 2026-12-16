@@ -5,8 +5,9 @@ Set-StrictMode -Version Latest
 
 # 仅采样当前会话中的托盘进程，不修改优先级或工作集。
 $session = (Get-Process -Id $PID).SessionId
-$trays = @(Get-Process -Name DesktopClickStats -ErrorAction SilentlyContinue |
-    Where-Object { $_.SessionId -eq $session })
+$trays = @(Get-CimInstance -ClassName Win32_Process -Filter "Name='DesktopClickStats.exe' AND SessionId=$session" |
+    Where-Object { $_.CommandLine -and $_.CommandLine -notmatch '(?:^|\s)"?--panel"?(?:\s|$)' } |
+    ForEach-Object { Get-Process -Id $_.ProcessId -ErrorAction SilentlyContinue })
 if ($trays.Count -ne 1) { throw '当前会话需恰好运行一个 DesktopClickStats 托盘进程。' }
 $tray = $trays[0]
 $cpu = $tray.TotalProcessorTime

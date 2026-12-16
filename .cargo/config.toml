@@ -1,0 +1,3 @@
+[target.x86_64-pc-windows-msvc]
+# 将运行库静态链接到程序中，便携版不需要另外安装运行库。
+rustflags = ["-C", "target-feature=+crt-static"]
