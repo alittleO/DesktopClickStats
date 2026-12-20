@@ -2,7 +2,7 @@
 
 Windows 桌面上，哪些图标真的经常双击？DesktopClickStats 在系统托盘（System tray）里运行，按图标列出双击次数和上次双击时间，方便你决定哪些快捷方式值得留在桌面。
 
-**Windows x64** · **Rust · 单文件（Single executable）** · **本地存储** · **[MIT 许可证（MIT License）](LICENSE)**
+**Windows x64** · **Rust · 单文件（Single executable）** · **本地存储** · **[MITNC-1.0](LICENSE)**
 
 ![桌面图标排行窗口，使用虚构数据展示近 7 天双击次数、累计和上次双击时间](docs/dashboard.png)
 
@@ -12,7 +12,7 @@ Windows 桌面上，哪些图标真的经常双击？DesktopClickStats 在系统
 
 适用于 Windows 10 1703 及以上或 Windows 11 的 64 位系统。日常使用无需管理员权限，无需另装 .NET。
 
-1. 解压便携包（Portable package）`DesktopClickStats-v2.0.0-win-x64.zip`。如果从 1.x 升级，先退出旧版，备份数据目录，再替换主程序。新版无需 `DesktopClickStats.Panel.exe`。
+1. 下载并解压 [Windows x64 便携包](https://github.com/alittleO/DesktopClickStats/releases/download/v2.0.1/DesktopClickStats-v2.0.1-win-x64.zip)。如果从 1.x 升级，先退出旧版，备份数据目录，再替换主程序。新版无需 `DesktopClickStats.Panel.exe`。
 2. 运行 `DesktopClickStats.exe`，在桌面双击图标，切换到“今日”查看次数。
 3. 关闭排行窗口后，单击托盘的绿色柱状图图标可重新打开。右键菜单提供暂停、继续、登录时启动、打开数据目录和退出。新安装默认不启用登录自启。
 
@@ -71,7 +71,7 @@ Windows 桌面上，哪些图标真的经常双击？DesktopClickStats 在系统
 .\build.ps1 -Package
 
 # 与对应 .sha256 文件的第一列核对
-Get-FileHash .\dist\DesktopClickStats-v2.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\dist\DesktopClickStats-v2.0.1-win-x64.zip -Algorithm SHA256
 ```
 
 可执行文件位于 `artifacts`。便携包位于 `dist`，包含主程序、使用说明、项目许可证和第三方许可声明（Third-party notices）。构建脚本不会覆盖正在运行的安装副本。
@@ -85,3 +85,7 @@ Get-FileHash .\dist\DesktopClickStats-v2.0.0-win-x64.zip -Algorithm SHA256
 - 单元测试（Unit tests）随模块存放。[持续集成（CI）](.github/workflows/windows.yml) 在 Windows 上执行无界面测试并保存便携包。
 
 修改后执行 `cargo fmt --check` 和 `.\build.ps1 -Test`。改动桌面识别后，另执行 `.\build.ps1 -DesktopTest`。发布前同步更新 `Cargo.toml`、`Cargo.lock`、`assets/app.rc` 和 `assets/app.manifest` 中的版本号。
+
+## 许可（License）
+
+自 v2.0.1 起，本项目采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)。除第 2 条定义的排除方外，使用者可按许可条款使用、修改、分发和商用。再分发时须保留版权声明、许可声明和第 2 条限制。第三方依赖保留各自的许可。

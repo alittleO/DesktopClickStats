@@ -1,4 +1,4 @@
-桌面双击统计（DesktopClickStats）  2.0.0
+桌面双击统计（DesktopClickStats）  2.0.1
 
 运行环境（Requirements）
 Windows 10 1703 及以上或 Windows 11，x64。
@@ -28,4 +28,4 @@ Windows 10 1703 及以上或 Windows 11，x64。
 升级和卸载（Upgrade and removal）
 先在托盘菜单退出。升级时替换 DesktopClickStats.exe。旧版的 DesktopClickStats.Panel.exe
 可移到备份目录。卸载前取消登录启动项，退出后删除程序。如需清除统计，请先确认备份，再单独处理数据目录。
-本软件按随附的 MIT 许可证（MIT License）分发。
+本软件按随附的 MIT + NO CLAUDE License（MITNC-1.0）分发，详见 LICENSE。
